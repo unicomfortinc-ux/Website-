@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unicomfort Inc. | HVAC Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #8B6914;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --dark3: #222222;
+    --white: #F5F0E8;
+    --text-muted: #9A9080;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .logo-flame {
+    width: 38px;
+    height: 38px;
+  }
+
+  .logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+
+  .logo-sub {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.35em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    display: block;
+  }
+
+  nav { display: flex; gap: 36px; }
+  nav a {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: var(--gold); }
+
+  .header-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 24px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+  .header-cta:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 48px 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%),
+      linear-gradient(180deg, #0A0A0A 0%, #111111 100%);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 70% 70% at 80% 50%, black 0%, transparent 70%);
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 680px;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 16px 40px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    padding: 16px 40px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  .hero-flame {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    animation: fadeIn 1.2s 0.5s forwards;
+  }
+
+  .hero-flame svg {
+    width: min(320px, 30vw);
+    filter: drop-shadow(0 0 60px rgba(201,168,76,0.3));
+  }
+
+  /* PHONE BANNER */
+  .phone-banner {
+    background: var(--gold);
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .phone-banner-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    color: var(--black);
+    text-transform: uppercase;
+  }
+
+  .phone-banner-number {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--black);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+
+  .phone-divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(0,0,0,0.25);
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 120px 48px;
+    background: var(--dark);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .section-title span { color: var(--gold); }
+
+  .section-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 24px auto 0;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--dark2);
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+
+  .service-card:hover { background: var(--dark3); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 24px;
+    color: var(--gold);
+  }
+
+  .service-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .service-desc {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* WHY US */
+  .why-us {
+    padding: 120px 48px;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  .why-visual {
+    position: relative;
+  }
+
+  .why-box {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 60px;
+    position: relative;
+  }
+
+  .why-box::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 60px; height: 60px;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+
+  .why-box::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 60px; height: 60px;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+
+  .why-stat {
+    font-family: 'Cinzel', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .why-stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+  }
+
+  .why-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .why-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: var(--white);
+  }
+
+  .why-features li::before {
+    content: '';
+    width: 20px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .why-content .section-header {
+    text-align: left;
+  }
+
+  .why-content .section-line {
+    margin: 24px 0 0;
+  }
+
+  .why-text {
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin-top: 28px;
+    margin-bottom: 40px;
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 120px 48px;
+    background: var(--dark);
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .contact-phone-display {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin: 40px 0 16px;
+    text-decoration: none;
+    display: block;
+    transition: color 0.3s;
+  }
+  .contact-phone-display:hover { color: var(--gold-light); }
+
+  .contact-tagline {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+  }
+
+  .contact-info-row {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+    padding-top: 60px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .contact-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .contact-info-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .contact-info-value {
+    font-size: 0.9rem;
+    color: var(--white);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-brand {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+
+  .footer-copy {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+  }
+
+  .footer-links a {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes flameFloat {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-52%) scale(1.02); }
+  }
+
+  .hero-flame svg {
+    animation: flameFloat 4s ease-in-out infinite;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    header { padding: 16px 24px; }
+    nav { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-flame { display: none; }
+    .services { padding: 80px 24px; }
+    .why-us {
+      grid-template-columns: 1fr;
+      padding: 80px 24px;
+      gap: 48px;
+    }
+    .contact { padding: 80px 24px; }
+    footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+    .phone-banner { padding: 16px 24px; flex-wrap: wrap; gap: 8px; }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .hero-title { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <svg class="logo-flame" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="flameGrad" x1="30" y1="0" x2="30" y2="80" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#E8C96A"/>
+          <stop offset="100%" stop-color="#8B6914"/>
+        </linearGradient>
+      </defs>
+      <path d="M30 4 C20 20 8 28 12 48 C16 62 26 70 30 76 C34 70 44 62 48 48 C52 28 40 20 30 4Z" fill="url(#flameGrad)" opacity="0.9"/>
+      <path d="M30 18 C24 30 18 38 22 52 C24 60 28 66 30 70 C32 66 36 60 38 52 C42 38 36 30 30 18Z" fill="#C9A84C" opacity="0.6"/>
+      <path d="M30 32 C27 40 24 46 26 54 C27 58 29 62 30 64 C31 62 33 58 34 54 C36 46 33 40 30 32Z" fill="#F5DFA0" opacity="0.5"/>
+    </svg>
+    <div>
+      <span class="logo-text">UNICOMFORT INC.</span>
+      <span class="logo-sub">HVAC Services</span>
+    </div>
+  </a>
+
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a href="tel:5195210666" class="header-cta">Call Now</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Trusted HVAC Specialists</p>
+    <h1 class="hero-title">
+      Comfort.<br>
+      <span>Delivered.</span>
+    </h1>
+    <p class="hero-desc">
+      From furnace repairs to smart thermostat installations, Unicomfort Inc. delivers
+      expert heating and cooling solutions for homes and businesses — every season, every time.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:5195210666" class="btn-primary">Call (519) 521-0666</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+
+  <div class="hero-flame">
+    <svg viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bigFlame1" x1="100" y1="0" x2="100" y2="280" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F0D878"/>
+          <stop offset="60%" stop-color="#C9A84C"/>
+          <stop offset="100%" stop-color="#6B4E10"/>
+        </linearGradient>
+        <linearGradient id="bigFlame2" x1="100" y1="40" x2="100" y2="260" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F5E8A0"/>
+          <stop offset="100%" stop-color="#C9A84C"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Outer flame -->
+      <path d="M100 8 C68 50 20 80 32 148 C44 200 72 240 100 270 C128 240 156 200 168 148 C180 80 132 50 100 8Z" 
+            fill="url(#bigFlame1)" opacity="0.85" filter="url(#glow)"/>
+      <!-- Mid flame -->
+      <path d="M100 40 C76 78 50 105 62 158 C72 198 88 224 100 248 C112 224 128 198 138 158 C150 105 124 78 100 40Z" 
+            fill="url(#bigFlame2)" opacity="0.7"/>
+      <!-- Inner flame -->
+      <path d="M100 80 C88 108 76 128 84 164 C90 188 96 206 100 220 C104 206 110 188 116 164 C124 128 112 108 100 80Z" 
+            fill="#F5ECC8" opacity="0.55"/>
+    </svg>
+  </div>
+</section>
+
+<!-- PHONE BANNER -->
+<div class="phone-banner">
+  <span class="phone-banner-text">24/7 Emergency Service</span>
+  <div class="phone-divider"></div>
+  <a href="tel:5195210666" class="phone-banner-number">(519) 521-0666</a>
+  <div class="phone-divider"></div>
+  <span class="phone-banner-text">Call Today — Fast Response</span>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Our <span>HVAC Services</span></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="8" y="4" width="32" height="36" rx="2"/>
+        <line x1="16" y1="14" x2="32" y2="14"/>
+        <line x1="16" y1="22" x2="32" y2="22"/>
+        <line x1="16" y1="30" x2="24" y2="30"/>
+        <circle cx="36" cy="40" r="6" fill="none"/>
+        <path d="M33 40h6M36 37v6"/>
+      </svg>
+      <h3 class="service-name">Furnace</h3>
+      <p class="service-desc">Installation, maintenance and repair of all furnace makes and models. Keep your home warm and efficient.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="6" y="10" width="36" height="22" rx="4"/>
+        <line x1="12" y1="18" x2="36" y2="18"/>
+        <line x1="12" y1="24" x2="36" y2="24"/>
+        <path d="M18 32v6M30 32v6"/>
+        <circle cx="38" cy="12" r="3" fill="currentColor" opacity="0.4"/>
+      </svg>
+      <h3 class="service-name">Air Conditioning</h3>
+      <p class="service-desc">Central AC, split systems, and ductless units installed and serviced to keep you cool all summer long.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M24 8C16 8 10 14 10 22c0 6 4 11 10 13v5h8v-5c6-2 10-7 10-13 0-8-6-14-14-14z"/>
+        <path d="M20 28l2-8 2 4 2-6 2 10"/>
+      </svg>
+      <h3 class="service-name">Heat Pump</h3>
+      <p class="service-desc">Ductless and ducted heat pump systems for year-round comfort and energy efficiency.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="12" y="6" width="24" height="36" rx="4"/>
+        <path d="M20 18 Q24 14 28 18 Q24 22 20 18Z" fill="currentColor" opacity="0.4"/>
+        <line x1="24" y1="32" x2="24" y2="38"/>
+        <line x1="18" y1="38" x2="30" y2="38"/>
+      </svg>
+      <h3 class="service-name">Water Heater</h3>
+      <p class="service-desc">Hot water tank installation, replacement, and repairs for tankless and traditional systems.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M10 38 Q10 28 18 20 Q22 16 24 10 Q26 16 30 20 Q38 28 38 38Z"/>
+        <path d="M18 38 Q18 30 24 24 Q30 30 30 38Z" fill="currentColor" opacity="0.35"/>
+        <line x1="14" y1="42" x2="34" y2="42"/>
+      </svg>
+      <h3 class="service-name">Fireplace</h3>
+      <p class="service-desc">Gas fireplace installation, servicing, and cleaning for safe, beautiful, reliable heating.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="24" cy="24" r="16"/>
+        <path d="M24 14v10l6 4"/>
+        <circle cx="24" cy="24" r="3" fill="currentColor" opacity="0.5"/>
+      </svg>
+      <h3 class="service-name">Seasonal Tune-Up</h3>
+      <p class="service-desc">Annual maintenance checks to maximize system performance and prevent unexpected breakdowns.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="10" y="10" width="28" height="22" rx="3"/>
+        <circle cx="24" cy="21" r="6"/>
+        <path d="M21 21h6M24 18v6"/>
+        <path d="M16 36l-4 6M32 36l4 6"/>
+      </svg>
+      <h3 class="service-name">Smart Thermostat</h3>
+      <p class="service-desc">Professional installation of smart thermostats for automated comfort and lower energy bills.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="24" cy="24" r="14"/>
+        <path d="M24 16v10M24 26l6 4"/>
+        <path d="M14 14l3 3M31 14l-3 3"/>
+        <path d="M10 24h4M34 24h4"/>
+      </svg>
+      <h3 class="service-name">Troubleshooting & Repair</h3>
+      <p class="service-desc">Fast, expert diagnostics and repair for all HVAC systems. We fix it right the first time.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="about" style="background: var(--black); padding: 120px 48px;">
+  <div class="why-us" style="padding: 0;">
+    <div class="why-visual">
+      <div class="why-box">
+        <div class="why-stat">10+</div>
+        <div class="why-stat-label">Years of Experience</div>
+        <ul class="why-features">
+          <li>Licensed & Insured Technicians</li>
+          <li>All Makes &amp; Models Serviced</li>
+          <li>Residential &amp; Commercial</li>
+          <li>Transparent Flat-Rate Pricing</li>
+          <li>Satisfaction Guaranteed</li>
+          <li>Emergency Response Available</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="why-content">
+      <div class="section-header">
+        <p class="section-label">Why Unicomfort</p>
+        <h2 class="section-title">Your Comfort<br><span>Is Our Mission</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <p class="why-text">
+        At Unicomfort Inc., we believe every home and business deserves reliable,
+        efficient climate control. Our certified technicians bring skill, professionalism,
+        and genuine care to every job — whether it's a quick repair or a full system
+        installation.
+      </p>
+      <p class="why-text" style="margin-top: 0;">
+        We serve our community with honesty and expertise, providing upfront pricing,
+        quality parts, and workmanship you can count on year after year.
+      </p>
+      <a href="tel:5195210666" class="btn-primary">Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <p class="section-label">Reach Us Anytime</p>
+    <h2 class="section-title">Ready to Help<br><span>When You Need It Most</span></h2>
+    <div class="section-line" style="margin: 24px auto;"></div>
+
+    <a href="tel:5195210666" class="contact-phone-display">(519) 521-0666</a>
+    <p class="contact-tagline">Call or text — fast, friendly service</p>
+
+    <a href="tel:5195210666" class="btn-primary">Call Now — Free Estimate</a>
+
+    <div class="contact-info-row">
+      <div class="contact-info-item">
+        <span class="contact-info-label">Phone</span>
+        <span class="contact-info-value">(519) 521-0666</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="contact-info-label">Service Area</span>
+        <span class="contact-info-value">Southwestern Ontario</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="contact-info-label">Availability</span>
+        <span class="contact-info-value">Mon–Sat, 7am–8pm</span>
+      </div>
+      <div class="contact-info-item">
+        <span class="contact-info-label">Emergency</span>
+        <span class="contact-info-value">Available 24/7</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">UNICOMFORT INC.</div>
+  <div class="footer-copy">© 2025 Unicomfort Inc. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="tel:5195210666">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
